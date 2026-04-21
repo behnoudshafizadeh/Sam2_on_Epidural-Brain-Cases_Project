@@ -50,6 +50,30 @@ Epidural hemorrhage (EDH) is a critical medical condition where blood accumulate
 
 ---
 
+## Training Visualizations
+
+Before training starts, `Train.py` generates a 3-panel visualization for each sample to verify the data pipeline is working correctly:
+
+| Panel | Description |
+|---|---|
+| **Original CT Image** | Raw axial brain CT slice in grayscale — the hemorrhage appears as a bright hyperdense region near the skull boundary |
+| **Epidural Hemorrhage Mask** | Binary ground-truth segmentation mask (white = hemorrhage, black = background) annotated by radiologists |
+| **Mask with 5 Training Points** | The same mask overlaid with **5 randomly sampled point prompts** (shown as colored dots) used to guide SAM2 during fine-tuning |
+
+The point prompts are sampled from inside the eroded mask region to avoid boundary noise, and each color represents a different point fed to the prompt encoder.
+
+<p align="center">
+  <img src="Vis_Train_Cases/train_viz_1000.png" width="90%"/>
+</p>
+<p align="center">
+  <img src="Vis_Train_Cases/train_viz_1001.png" width="90%"/>
+</p>
+<p align="center">
+  <img src="Vis_Train_Cases/train_viz_1002.png" width="90%"/>
+</p>
+
+---
+
 ## Results
 
 Evaluated on **305 test samples** using fine-tuned weights (`fine_tuned_sam2_final.pth`):
